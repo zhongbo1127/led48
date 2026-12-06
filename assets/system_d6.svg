@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 930" width="1680" height="930" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A6572"/>
+    </marker>
+    <marker id="arr_b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F7EC7"/>
+    </marker>
+    <marker id="arr_g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arr_o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C97E2E"/>
+    </marker>
+  </defs>
+  <rect width="1680" height="930" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="30" y="42" font-size="24" font-weight="700" fill="#1B2A38">48-Channel 180 nm BCD LED Driver — System Architecture (D6_target3350)</text>
+  <text x="30" y="68" font-size="14" fill="#52667A">Target Die: 3.350 × 2.100 mm (7.035 mm²)  |  60 mA × 48 ch, 20 V OUT  |  Auxiliary Area −70%  |  Active Analog VCC −60%</text>
+
+  <!-- Legend -->
+  <rect x="1080" y="26" width="110" height="28" rx="6" fill="#F1F3F5" stroke="#8C9BA5"/><text x="1135" y="45" font-size="12" font-weight="600" fill="#3B4A54" text-anchor="middle">Board / Pins</text>
+  <rect x="1202" y="26" width="110" height="28" rx="6" fill="#E6F4EF" stroke="#3D8B74"/><text x="1257" y="45" font-size="12" font-weight="600" fill="#144D3D" text-anchor="middle">Power / Ref</text>
+  <rect x="1324" y="26" width="110" height="28" rx="6" fill="#EBF2FD" stroke="#4F7EC7"/><text x="1379" y="45" font-size="12" font-weight="600" fill="#1E3F73" text-anchor="middle">1.8 V Digital</text>
+  <rect x="1446" y="26" width="150" height="28" rx="6" fill="#FFF3E3" stroke="#C97E2E"/><text x="1521" y="45" font-size="12" font-weight="600" fill="#78420C" text-anchor="middle">48-ch Power / Diag</text>
+
+  <!-- Chip Box -->
+  <rect x="240" y="96" width="1180" height="724" rx="16" fill="#FAFCFE" stroke="#4A6572" stroke-width="2"/>
+  <text x="258" y="120" font-size="13" font-weight="700" fill="#4A6572">LED48 Mixed-Signal IC (SMIC 180 nm BCD, 3.350 × 2.100 mm Target)</text>
+
+  <!-- External Pins Left -->
+  <rect x="30" y="140" width="175" height="84" rx="10" fill="#F1F3F5" stroke="#8C9BA5" stroke-width="1.5"/>
+  <text x="117" y="168" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">VCC / GND</text>
+  <text x="117" y="188" font-size="12" fill="#37474F" text-anchor="middle">3.0–5.5 V Supply</text>
+  <text x="117" y="206" font-size="12" fill="#37474F" text-anchor="middle">(3.3 V Nominal)</text>
+
+  <rect x="30" y="255" width="175" height="84" rx="10" fill="#F1F3F5" stroke="#8C9BA5" stroke-width="1.5"/>
+  <text x="117" y="283" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">ISET / RSET</text>
+  <text x="117" y="303" font-size="12" fill="#37474F" text-anchor="middle">11.38 kΩ to GND</text>
+  <text x="117" y="321" font-size="12" fill="#37474F" text-anchor="middle">I_RSET = 87.9 µA</text>
+
+  <rect x="30" y="420" width="175" height="92" rx="10" fill="#F1F3F5" stroke="#8C9BA5" stroke-width="1.5"/>
+  <text x="117" y="450" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">Serial Bus (SPI)</text>
+  <text x="117" y="470" font-size="12" fill="#37474F" text-anchor="middle">SIN / SCLK / CLK_EXT</text>
+  <text x="117" y="490" font-size="12" fill="#37474F" text-anchor="middle">SOUT (Compact 5V TX)</text>
+
+  <rect x="30" y="655" width="175" height="84" rx="10" fill="#F1F3F5" stroke="#8C9BA5" stroke-width="1.5"/>
+  <text x="117" y="683" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">FAULT_N</text>
+  <text x="117" y="703" font-size="12" fill="#37474F" text-anchor="middle">20 V Open-Drain</text>
+  <text x="117" y="721" font-size="12" fill="#37474F" text-anchor="middle">UVLO / OT / ISET / LED</text>
+
+  <!-- Power & Ref Blocks -->
+  <rect x="265" y="138" width="235" height="102" rx="10" fill="#E6F4EF" stroke="#3D8B74" stroke-width="1.6"/>
+  <text x="382" y="164" font-size="14" font-weight="700" fill="#144D3D" text-anchor="middle">Power &amp; Protection</text>
+  <text x="382" y="184" font-size="12" fill="#1D5E4C" text-anchor="middle">POR · UVLO · TSD (OT)</text>
+  <text x="382" y="202" font-size="12" fill="#1D5E4C" text-anchor="middle">AVDD LDO (3.3 V)</text>
+  <text x="382" y="220" font-size="12" fill="#1D5E4C" text-anchor="middle">Capless CORE LDO (1.8 V)</text>
+
+  <rect x="265" y="260" width="235" height="102" rx="10" fill="#E6F4EF" stroke="#3D8B74" stroke-width="1.6"/>
+  <text x="382" y="286" font-size="14" font-weight="700" fill="#144D3D" text-anchor="middle">Bandgap &amp; ISET / FS Ref</text>
+  <text x="382" y="306" font-size="12" fill="#1D5E4C" text-anchor="middle">VREF = 1.22 V · Trim [2:0]</text>
+  <text x="382" y="324" font-size="12" fill="#1D5E4C" text-anchor="middle">Compact Full-Scale Mirror</text>
+  <text x="382" y="342" font-size="12" fill="#1D5E4C" text-anchor="middle">VFSBUS = 98.1 mV (L=2µm)</text>
+
+  <rect x="530" y="138" width="260" height="102" rx="10" fill="#E6F4EF" stroke="#3D8B74" stroke-width="1.6"/>
+  <text x="660" y="168" font-size="14" font-weight="700" fill="#144D3D" text-anchor="middle">Clock &amp; OTP Sense</text>
+  <text x="660" y="190" font-size="12" fill="#1D5E4C" text-anchor="middle">33.85 MHz Internal OSC</text>
+  <text x="660" y="210" font-size="12" fill="#1D5E4C" text-anchor="middle">32-bit OTP (rhrp_3k −94% Area)</text>
+
+  <rect x="530" y="260" width="260" height="102" rx="10" fill="#E6F4EF" stroke="#3D8B74" stroke-width="1.6"/>
+  <text x="660" y="284" font-size="14" font-weight="700" fill="#144D3D" text-anchor="middle">Shared Diag Thresholds</text>
+  <text x="660" y="304" font-size="12" fill="#1D5E4C" text-anchor="middle">180 kΩ HRP Ladder (TAP=(OUT+VR)/3)</text>
+  <text x="660" y="322" font-size="12" fill="#1D5E4C" text-anchor="middle">LOD: 40/80 mV · HRL/HRH · Short</text>
+  <text x="660" y="340" font-size="12" fill="#1D5E4C" text-anchor="middle">APS Ref: 2.0 / 2.1 / 2.2 / 3.6 V</text>
+
+  <!-- Digital Core & LS -->
+  <rect x="265" y="400" width="355" height="190" rx="10" fill="#EBF2FD" stroke="#4F7EC7" stroke-width="1.8"/>
+  <text x="282" y="430" font-size="15" font-weight="700" fill="#1E3F73">1.8 V Digital Controller Core</text>
+  <text x="282" y="452" font-size="12" font-weight="600" fill="#2B5AA0">46k Gates → SMIC 180 nm Std-Cell (~0.90 mm²)</text>
+  <text x="282" y="478" font-size="13" fill="#1E3F73">• High-Speed SPI &amp; Daisy-Chain Engine</text>
+  <text x="282" y="502" font-size="13" fill="#1E3F73">• 48-ch PWM &amp; 8-bit Dot Correction (DC00..47)</text>
+  <text x="282" y="526" font-size="13" fill="#1E3F73">• Display Fault / Pre-Display APS FSM</text>
+  <text x="282" y="550" font-size="13" fill="#1E3F73">• Adaptive Headroom Feedback (FB[7:0])</text>
+
+  <rect x="645" y="438" width="165" height="114" rx="10" fill="#EBF2FD" stroke="#4F7EC7" stroke-width="1.6"/>
+  <text x="727" y="468" font-size="13" font-weight="700" fill="#1E3F73" text-anchor="middle">Compact Level</text>
+  <text x="727" y="486" font-size="13" font-weight="700" fill="#1E3F73" text-anchor="middle">Shifters (LS0..5)</text>
+  <text x="727" y="508" font-size="12" fill="#2E7D32" font-weight="600" text-anchor="middle">MIM Removed</text>
+  <text x="727" y="526" font-size="12" fill="#1E3F73" text-anchor="middle">(−0.17 mm²)</text>
+
+  <rect x="265" y="640" width="235" height="90" rx="10" fill="#E6F4EF" stroke="#3D8B74" stroke-width="1.5"/>
+  <text x="382" y="668" font-size="13" font-weight="700" fill="#144D3D" text-anchor="middle">Headroom FB DAC &amp; Fault</text>
+  <text x="382" y="690" font-size="12" fill="#1D5E4C" text-anchor="middle">8-bit Sink DAC on OUT47</text>
+  <text x="382" y="710" font-size="12" fill="#1D5E4C" text-anchor="middle">Fault Aggregator → FAULT_N</text>
+
+  <rect x="525" y="630" width="285" height="110" rx="10" fill="#FFF8E1" stroke="#D49B27" stroke-width="1.6"/>
+  <text x="540" y="656" font-size="13" font-weight="700" fill="#6D4C00">6× Bank Shared Resources (New D6)</text>
+  <text x="540" y="678" font-size="12" fill="#6D4C00">• 6× Comparator Bias Masters (led_cmp_bias)</text>
+  <text x="540" y="698" font-size="12" fill="#6D4C00">• 6× Injection Stacks (10 µA Sink / 40 µA Src)</text>
+  <text x="540" y="718" font-size="12" fill="#6D4C00">• 6× Precharge Banks (8 ch / bank)</text>
+
+  <!-- 48-Channel Array -->
+  <rect x="840" y="138" width="555" height="656" rx="14" fill="#FFF9F0" stroke="#C97E2E" stroke-width="1.8"/>
+  <text x="858" y="164" font-size="13" font-weight="700" fill="#8C4A0B">48-Channel Output Array (6 Octets × 8 Channels, 24 North + 24 South)</text>
+
+  <rect x="862" y="182" width="510" height="130" rx="10" fill="#FFF3E3" stroke="#C97E2E" stroke-width="1.6"/>
+  <text x="878" y="210" font-size="14" font-weight="700" fill="#6D3808">48× Regulated 60 mA Current Sinks (led_pixel)</text>
+  <text x="878" y="234" font-size="12.5" fill="#6D3808">• 7-bit Voltage DAC + Compact S/H Error Amp (L=3µm, −0.61 mm²)</text>
+  <text x="878" y="258" font-size="12.5" fill="#6D3808">• Dynamic-Boost Gate Buffer (Low-Iq Static + Fast PWM Edge)</text>
+  <text x="878" y="282" font-size="12.5" fill="#6D3808">• 20 V Power LDMOS (59.97 mA) + Kelvin Sense Resistor (Rs)</text>
+
+  <rect x="862" y="346" width="510" height="126" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.8"/>
+  <text x="878" y="374" font-size="14" font-weight="700" fill="#1B5E20">48× TAP_3A3 High-Voltage Sensing (No Local Op-Amp!)</text>
+  <text x="878" y="398" font-size="12.5" fill="#1B5E20">• 1:1:1 HRP Divider (74.5k HV + 2× 73.3k LV) → TAP = (OUT + VR) / 3</text>
+  <text x="878" y="422" font-size="12.5" fill="#1B5E20">• 20 V LDMOS Switch XSW Self-Clamps TAP ≤ 1.71 V @ OUT = 20 V</text>
+  <text x="878" y="446" font-size="12.5" font-weight="600" fill="#1B5E20">• 0 µA Static VDIAG Current  |  Area: 36.6k → 3.38k µm²/ch (−90%)</text>
+
+  <rect x="862" y="504" width="510" height="132" rx="10" fill="#FFF3E3" stroke="#C97E2E" stroke-width="1.6"/>
+  <text x="878" y="532" font-size="14" font-weight="700" fill="#6D3808">48× Compact Display Monitors (led_mon_front_d6)</text>
+  <text x="878" y="556" font-size="12.5" fill="#6D3808">• 4× Parallel Low-Power Comparators / ch (~7.5 µA/cmp, Shared Bias BP)</text>
+  <text x="878" y="578" font-size="12.5" fill="#6D3808">  → OPEN (39.5 / 80.5 mV) · SHORT · HEADROOM LO / HI</text>
+  <text x="878" y="600" font-size="12.5" fill="#6D3808">• 96× Pad-Side 20 V Switches (XIS / XIP) → Bank-Shared 10/40 µA Stacks</text>
+  <text x="878" y="622" font-size="12.5" font-weight="600" fill="#6D3808">• Area: 34.9k → 5.55k µm²/ch (−84%)</text>
+
+  <rect x="862" y="666" width="510" height="104" rx="10" fill="#FFF3E3" stroke="#C97E2E" stroke-width="1.6"/>
+  <text x="878" y="694" font-size="14" font-weight="700" fill="#6D3808">24× Paired Adjacent-Pin Short Detectors (APS)</text>
+  <text x="878" y="718" font-size="12.5" fill="#6D3808">• 2:1 Pair Selector + Shared-Bias Comparator (BP_APS) + 1.8 V Flag</text>
+  <text x="878" y="742" font-size="12.5" fill="#6D3808">• Pre-Display Neighbor Bridge Check (2.0 / 2.1 / 2.2 / 3.6 V)</text>
+
+  <!-- Right External Pins -->
+  <rect x="1460" y="250" width="190" height="145" rx="12" fill="#F1F3F5" stroke="#8C9BA5" stroke-width="1.8"/>
+  <text x="1555" y="284" font-size="15" font-weight="700" fill="#263238" text-anchor="middle">OUT00 .. OUT47</text>
+  <text x="1555" y="308" font-size="12.5" fill="#37474F" text-anchor="middle">48× LED Cathodes</text>
+  <text x="1555" y="328" font-size="12.5" fill="#37474F" text-anchor="middle">0–20 V Rated</text>
+  <text x="1555" y="348" font-size="12.5" fill="#37474F" text-anchor="middle">Up to 60 mA / ch</text>
+  <text x="1555" y="368" font-size="12" fill="#546E7A" text-anchor="middle">(OUT47 = Opt. FB)</text>
+
+  <!-- Arrows -->
+  <line x1="205" y1="182" x2="262" y2="182" stroke="#4A6572" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="205" y1="297" x2="262" y2="297" stroke="#4A6572" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="205" y1="466" x2="262" y2="466" stroke="#4F7EC7" stroke-width="1.8" marker-start="url(#arr_b)" marker-end="url(#arr_b)"/>
+  <line x1="265" y1="697" x2="208" y2="697" stroke="#C62828" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="500" y1="189" x2="527" y2="189" stroke="#3D8B74" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="500" y1="311" x2="527" y2="311" stroke="#3D8B74" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="620" y1="495" x2="642" y2="495" stroke="#4F7EC7" stroke-width="1.8" marker-start="url(#arr_b)" marker-end="url(#arr_b)"/>
+  <path d="M 810 475 L 830 475 L 830 247 L 859 247" fill="none" stroke="#4F7EC7" stroke-width="1.8" marker-end="url(#arr_b)"/>
+  <path d="M 810 515 L 830 515 L 830 570 L 859 570" fill="none" stroke="#4F7EC7" stroke-width="1.8" marker-start="url(#arr_b)" marker-end="url(#arr_b)"/>
+  <path d="M 810 685 L 832 685 L 832 605 L 859 605" fill="none" stroke="#D49B27" stroke-width="1.8" marker-end="url(#arr_o)"/>
+  <line x1="1117" y1="472" x2="1117" y2="501" stroke="#2E7D32" stroke-width="1.8" marker-end="url(#arr_g)"/>
+  <path d="M 1372 247 L 1435 247 L 1435 305 L 1457 305" fill="none" stroke="#C97E2E" stroke-width="2" marker-end="url(#arr_o)"/>
+  <path d="M 1460 355 L 1435 355 L 1435 409 L 1375 409" fill="none" stroke="#2E7D32" stroke-width="1.8" marker-end="url(#arr_g)"/>
+
+  <!-- Bottom KPI Bar -->
+  <rect x="30" y="844" width="1620" height="58" rx="10" fill="#EDF7ED" stroke="#2E7D32" stroke-width="1.6"/>
+  <text x="840" y="878" font-size="13.5" font-weight="700" fill="#1B5E20" text-anchor="middle">
+    D6_target3350 Verified (SMIC 180 nm BCD, 3.3 V, 27 °C):  Die Fit 3.350 × 2.100 mm (64% Aux Util, +0.83 mm² Routing)  |  Aux 4.92 → 1.47 mm² (−70%)  |  Analog VCC 23.95 → 9.63 mA (−60%)  |  I_OUT 59.97 mA  |  LOD 39.5 / 80.5 mV
+  </text>
+</svg>
