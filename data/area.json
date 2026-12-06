@@ -1,0 +1,103 @@
+{
+  "dimensions": {
+    "full": {
+      "stream": "led_hv_tap_stack_full.gds",
+      "cell": "led_hv_tap_stack_full",
+      "dbu_um": 0.001,
+      "bbox_um": [
+        0.925,
+        0.925,
+        156.52,
+        236.4
+      ],
+      "width_um": 155.595,
+      "height_um": 235.475,
+      "area_um2": 36638.732625,
+      "polygon_bbox_um": [
+        0.925,
+        0.925,
+        156.52,
+        236.4
+      ]
+    },
+    "south": {
+      "stream": "led_hv_tap_stack_s.gds",
+      "cell": "led_hv_tap_stack_s",
+      "dbu_um": 0.001,
+      "bbox_um": [
+        0.925,
+        0.925,
+        304.16,
+        120.42
+      ],
+      "width_um": 303.235,
+      "height_um": 119.495,
+      "area_um2": 36235.066325,
+      "polygon_bbox_um": [
+        0.925,
+        0.925,
+        304.16,
+        120.42
+      ]
+    },
+    "north": {
+      "stream": "led_hv_tap_stack_n.gds",
+      "cell": "led_hv_tap_stack_n",
+      "dbu_um": 0.001,
+      "bbox_um": [
+        0.925,
+        0.925,
+        290.705,
+        120.42
+      ],
+      "width_um": 289.78000000000003,
+      "height_um": 119.495,
+      "area_um2": 34627.261099999996,
+      "polygon_bbox_um": [
+        0.925,
+        0.925,
+        290.705,
+        120.42
+      ]
+    }
+  },
+  "external_instances": {
+    "south": 24,
+    "north": 24
+  },
+  "outlines": [
+    {
+      "outline": "expanded",
+      "die_um": [
+        3670.0,
+        2300.0
+      ],
+      "external_space_mm2": 2.6130158262570027,
+      "baseline_external_taps_mm2": 1.353489763200001,
+      "tap_leaf_area_in_fixed_rows_mm2": 0.04698866400000002,
+      "measured_external_taps_mm2": 1.7006958581999998,
+      "other_auxiliary_mm2": 3.215150489900005,
+      "revised_demand_mm2": 4.915846348100005,
+      "baseline_gap_mm2": 1.9556244268430025,
+      "revised_gap_mm2": 2.3028305218430023,
+      "gap_change_mm2": 0.3472060949999989
+    },
+    {
+      "outline": "original",
+      "die_um": [
+        3350.0,
+        2100.0
+      ],
+      "external_space_mm2": 1.2392558262570017,
+      "baseline_external_taps_mm2": 1.353489763200001,
+      "tap_leaf_area_in_fixed_rows_mm2": 0.04698866400000002,
+      "measured_external_taps_mm2": 1.7006958581999998,
+      "other_auxiliary_mm2": 3.215150489900005,
+      "revised_demand_mm2": 4.915846348100005,
+      "baseline_gap_mm2": 3.3293844268430037,
+      "revised_gap_mm2": 3.6765905218430035,
+      "gap_change_mm2": 0.3472060949999989
+    }
+  ],
+  "full_standalone_times_48_mm2": 1.7586591659999997
+}
