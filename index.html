@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LED48 — 48-Channel Mixed-Signal LED Driver in 180 nm BCD</title>
-  <meta name="description" content="A 48-channel, 60 mA, 20 V mixed-signal LED driver in SMIC 180 nm BCD. D6_target3350 closes the 3.350 × 2.100 mm die and 10 mA active VCC budget.">
+  <meta name="description" content="A 48-channel, 60 mA, 20 V mixed-signal LED driver in 180 nm BCD. D6_target3350 closes the 3.350 × 2.100 mm die and 10 mA active VCC budget.">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> SMIC 180 nm BCD · 20 V LDMOS · D6_target3350</p>
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> 180 nm BCD · 20 V LDMOS · D6_target3350</p>
           <h1 class="hero-title">48-channel<br>LED driver.</h1>
           <p class="hero-lead">A mixed-signal constant-current backlight driver with 48 regulated 60 mA sinks, per-channel PWM &amp; 8-bit dot correction, and op-amp-free 20 V self-clamped fault diagnostics — engineered to fit the <code>3.350 × 2.100 mm</code> reference die under <code>10 mA</code> active analog VCC.</p>
           <dl class="hero-specs">
@@ -66,10 +66,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Nominal Spectre &amp; SMIC18 PCell Audit</p>
+            <p class="section-kicker">Nominal Spectre &amp; 180 nm BCD PCell Audit</p>
             <h2>D6_target3350 closes both area and power.</h2>
           </div>
-          <p class="lead">Verified in Spectre at TT, 27 °C, 3.3 V with SMIC 180 nm BCD foundry models and measured OA PCell bounding boxes. Eliminating per-channel tap op-amps and duplicated <code>rpposab</code> bias resistors cuts auxiliary area by 70% and active analog VCC by 60%.</p>
+          <p class="lead">Verified in Spectre at TT, 27 °C, 3.3 V with 180 nm BCD foundry models and measured OA PCell bounding boxes. Eliminating per-channel tap op-amps and duplicated <code>rpposab</code> bias resistors cuts auxiliary area by 71% and active analog VCC by 62%.</p>
         </div>
 
         <dl class="figures">
@@ -188,7 +188,7 @@
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Architecture diagrams">
-          <button type="button" class="tab-btn diag-tab active" data-src="assets/system_d6.svg" data-alt="LED48 D6_target3350 System Architecture" data-caption="System-level architecture of LED48 D6_target3350 (SMIC 180 nm BCD, 3.350 × 2.100 mm target).">System Architecture (D6_target3350)</button>
+          <button type="button" class="tab-btn diag-tab active" data-src="assets/system_d6.svg" data-alt="LED48 D6_target3350 System Architecture" data-caption="System-level architecture of LED48 D6_target3350 (180 nm BCD, 3.350 × 2.100 mm target).">System Architecture (D6_target3350)</button>
           <button type="button" class="tab-btn diag-tab" data-src="assets/channel.svg" data-alt="Single-Channel 60 mA Sink and TAP_3A3 Diagnostics" data-caption="Single-channel 60 mA current regulation loop and op-amp-free TAP_3A3 self-clamped sensing path.">Single-Channel Sink &amp; TAP_3A3 Path</button>
         </div>
         <figure class="sch-frame">
@@ -196,7 +196,7 @@
             <img id="diag-img" src="assets/system_d6.svg" alt="LED48 D6_target3350 System Architecture">
           </a>
           <figcaption class="sch-caption">
-            <span id="diag-caption">System-level architecture of LED48 D6_target3350 (SMIC 180 nm BCD, 3.350 × 2.100 mm target).</span>
+            <span id="diag-caption">System-level architecture of LED48 D6_target3350 (180 nm BCD, 3.350 × 2.100 mm target).</span>
             <a href="report.html#d6">Full engineering breakdown ↗</a>
           </figcaption>
         </figure>
@@ -346,7 +346,7 @@
           </div>
           <div class="pin-side">
             <pre class="code-block"><code># Open D6_target3350 bus top schematic in Virtuoso
-cd /home/bozhong/project/led48_bcd_design
+cd ./led48_bcd_design
 virtuoso &amp;
 # Library: led48_ldo_capless_d6_target3350
 # Cell:    led48_analog_top (schematic / symbol)
@@ -367,7 +367,7 @@ virtuoso &amp;
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>LED48 · SMIC 180 nm BCD · D6_target3350 Pre-Silicon Design</span>
+      <span>LED48 · 180 nm BCD · D6_target3350 Pre-Silicon Design</span>
       <div class="footer-links">
         <a href="#layout">3D Layout</a>
         <a href="#results">Results</a>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>LED48 Engineering Report — D6_target3350</title>
-  <meta name="description" content="Architecture, nominal Spectre verification, and SMIC 180 nm PCell area closure for the LED48 48-channel LED driver.">
+  <meta name="description" content="Architecture, nominal Spectre verification, and 180 nm BCD PCell area closure for the LED48 48-channel LED driver.">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,12 +26,12 @@
   </header>
 
   <main class="container article">
-    <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Engineering Report · SMIC 180 nm BCD</p>
+    <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Engineering Report · 180 nm BCD</p>
     <h1>Inside the 48-channel driver</h1>
     <p class="hero-lead">Each output regulates up to 60 mA through a 20 V low-side LDMOS, paired with per-channel PWM gating, 8-bit dot correction, and on-chip fault diagnostics. This report documents both the <code>D5R_release</code> physical baseline and the <strong><code>D6_target3350</code></strong> area- and power-closure revision.</p>
 
     <h2 id="d6">D6_target3350: Closing the 3.350 × 2.100 mm Die &amp; 10 mA VCC Budget</h2>
-    <p>A full circuit and SMIC 180 nm PCell audit of <code>D5R_release</code> identified six major area and power bottlenecks—chiefly 216 duplicated <code>3,506 µm²</code> low-sheet-R <code>rpposab</code> comparator bias resistors, 48 local <code>L=16 µm</code> tap op-amps, 48 duplicated test-current mirror stacks, 1,440 redundant level-shifter MIM capacitors, and an oversized 20 V LDMOS serial TX driver. The <strong><code>D6_target3350</code></strong> revision resolves all six while preserving full 48-channel 60 mA regulation and 192 parallel display comparators:</p>
+    <p>A full circuit and 180 nm BCD PCell audit of <code>D5R_release</code> identified six major area and power bottlenecks—chiefly 216 duplicated <code>3,506 µm²</code> low-sheet-R <code>rpposab</code> comparator bias resistors, 48 local <code>L=16 µm</code> tap op-amps, 48 duplicated test-current mirror stacks, 1,440 redundant level-shifter MIM capacitors, and an oversized 20 V LDMOS serial TX driver. The <strong><code>D6_target3350</code></strong> revision resolves all six while preserving full 48-channel 60 mA regulation and 192 parallel display comparators:</p>
 
     <figure>
       <a href="assets/system_d6.svg" target="_blank" rel="noopener"><img loading="lazy" src="assets/system_d6.svg" alt="D6_target3350 System Architecture Block Diagram"></a>
@@ -44,11 +44,11 @@
           <tr><th>Metric (TT, 27 °C, 3.3 V)</th><th>D5R_release</th><th>D6_target3350</th><th>Improvement</th></tr>
         </thead>
         <tbody>
-          <tr><td>Auxiliary PCell demand</td><td>4.647 mm² (4.916 mm² w/ hv_tap)</td><td><strong>1.470 mm²</strong></td><td>−70% (−3.45 mm²)</td></tr>
+          <tr><td>Auxiliary PCell demand</td><td>4.647 mm² (4.916 mm² w/ hv_tap)</td><td><strong>1.442 mm²</strong></td><td>−71% (−3.47 mm²)</td></tr>
           <tr><td>Pixel-row EA compaction (48 ch)</td><td>0.847 mm²</td><td><strong>0.239 mm²</strong></td><td>+0.608 mm² freed</td></tr>
-          <tr><td>3.350 × 2.100 mm die fit (w/ stdcell dig)</td><td>3.677 mm² deficit</td><td><strong>64.0% util (+0.827 mm² routing)</strong></td><td>Fits reference die</td></tr>
-          <tr><td>Active analog VCC (48-ch display + diag)</td><td>23.954 mA</td><td><strong>9.63 mA</strong></td><td>−60% (under 10 mA)</td></tr>
-          <tr><td>Full-scale regulated current</td><td>59.95 mA</td><td><strong>59.97 mA (−0.056%)</strong></td><td>Spec met</td></tr>
+          <tr><td>3.350 × 2.100 mm die fit (w/ stdcell dig)</td><td>3.677 mm² deficit</td><td><strong>62.8% util (+0.855 mm² routing)</strong></td><td>Fits reference die</td></tr>
+          <tr><td>Active analog VCC (48-ch display + diag)</td><td>23.954 mA</td><td><strong>9.20 mA</strong></td><td>−62% (under 10 mA)</td></tr>
+          <tr><td>4-range regulated I_OUT (15/20/30/60 mA)</td><td>24.6* / 24.6* / 30.3 / 59.95 mA</td><td><strong>15.26 / 20.29 / 30.30 / 59.97 mA</strong></td><td>All 4 ranges pass</td></tr>
           <tr><td>LOD open crossings (40 / 80 mV)</td><td>51–52 / 91–92 mV</td><td><strong>39.5 / 80.5 mV (±0.5 mV)</strong></td><td>±0.5 mV accuracy</td></tr>
           <tr><td>20 V active clamp / 16 V off-state TAP</td><td>1.61 V / 0.000 V</td><td><strong>1.709 V / 0.000000 V</strong></td><td>Zero overvoltage</td></tr>
         </tbody>
@@ -64,7 +64,7 @@
     <p>Power-on reset starts ahead of the bandgap reference. A capless regulator powers the 1.8 V digital core. The nominal full-scale test uses an external <code>11.38 kΩ</code> RSET (<code>V_ISET = 1.0 V</code>, scale factor <code>682.67</code>), with digital <code>RANGE[1:0]</code> selecting <code>×0.25 / ×0.333 / ×0.5 / ×1.0</code> and per-channel <code>DCn[7:0]</code> programming codes <code>0–128</code>. PWM independently gates the current pulse.</p>
 
     <h2>Baseline physical HV tap measurement (D5R_release)</h2>
-    <p>Prior to <code>D6_target3350</code>, the standalone <code>D5R_release</code> sensing cell (93 SMIC PCells, 24 two-finger matched pMOS input units, 3 MIM plates totaling 2.72 pF over M2 ground shield) was laid out and measured in Virtuoso to anchor the area audit:</p>
+    <p>Prior to <code>D6_target3350</code>, the standalone <code>D5R_release</code> sensing cell (93 PDK PCells, 24 two-finger matched pMOS input units, 3 MIM plates totaling 2.72 pF over M2 ground shield) was laid out and measured in Virtuoso to anchor the area audit:</p>
     <figure>
       <a href="assets/tap-masks.png"><img loading="lazy" src="assets/tap-masks.png" alt="Physical masks of the D5R_release full sensing cell and matched input array"></a>
       <figcaption>Independently rendered from the streamed D5R_release cell. Gold rectangles show the three MIM plates eliminated in D6_target3350's TAP_3A3.</figcaption>
@@ -89,7 +89,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>LED48 · Engineering Report · SMIC 180 nm BCD</span>
+      <span>LED48 · Engineering Report · 180 nm BCD</span>
       <div class="footer-links">
         <a href="./">← Back to project</a>
         <a href="https://github.com/zhongbo1127/led48">GitHub ↗</a>
