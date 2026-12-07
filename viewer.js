@@ -3,11 +3,11 @@ import {Orbit, svgNode} from "./orbit.js";
 const $ = s => document.querySelector(s);
 const assetDir = "assets/views/";
 const groupStyle = {
-  devices: {well:"#1e3a8a", active:"#2563eb", gate:"#ff2e4c", resistor:"#fbbf24"},
-  interconnect: {contact:"#fef08a", m1:"#00d2ff", v1:"#fde047", m2:"#ff4d6d"},
-  top: {m3:"#3b82f6", plate:"#facc15", m4:"#f97316"}
+  devices: {well:"#2b3a55", active:"#2ec4b6", gate:"#e76f51", resistor:"#e9c46a"},
+  interconnect: {contact:"#f1f5f9", m1:"#48cae4", v1:"#fde68a", m2:"#a78bfa"},
+  top: {m3:"#f4a261", plate:"#f6c95b", m4:"#e5989b"}
 };
-const opacity = {well:.72, active:.90, gate:.94, resistor:.92, contact:.96, m1:.82, v1:.96, m2:.78, m3:.72, plate:.92, m4:.68};
+const opacity = {well:.68, active:.84, gate:.90, resistor:.88, contact:.92, m1:.78, v1:.94, m2:.76, m3:.70, plate:.90, m4:.62};
 const info = {
   sink:["60 mA current sink", "One repeated channel cell including its power LDMOS, current-setting circuitry and the diagnostic devices already placed in this row."],
   tap:["High-voltage tap", "External sensing cell for this row. The other sensing devices are already inside the current-sink cell."],
@@ -30,9 +30,9 @@ const stage = new Orbit(map, ch => openChannel(ch, "sink"), c => {
 
 function floorScene(viewer) {
   const base = svgNode("g");
-  base.append(svgNode("rect",{width:3670,height:2300,fill:"#1e293b",rx:3}));
+  base.append(svgNode("rect",{width:3670,height:2300,fill:"#252c38",rx:3}));
   const top = svgNode("g");
-  top.append(svgNode("image",{href:"assets/die.svg?v=4",width:3670,height:2300}));
+  top.append(svgNode("image",{href:"assets/die.svg?v=5",width:3670,height:2300}));
   for (const [channel,[x,y,width,height]] of Object.entries(channels)) {
     const hit = svgNode("rect",{x,y,width,height,class:"hit","data-channel":channel,
       role:"button","aria-label":`Inspect ${channel}`});
@@ -62,7 +62,7 @@ async function loadCell(key) {
 function maskScene(data) {
   const [x,y,X,Y] = data.bbox, u = data.dbu, w=(X-x)*u, h=(Y-y)*u;
   const substrate = svgNode("g");
-  substrate.append(svgNode("rect",{width:w,height:h,fill:"#0b1120",stroke:"#38bdf8","stroke-width":Math.min(w,h)*.0025}));
+  substrate.append(svgNode("rect",{width:w,height:h,fill:"#12161f",stroke:"#64748b","stroke-width":Math.min(w,h)*.002}));
   const planes = [{g:substrate,slab:-3}];
   for (const [index,[name,colors]] of Object.entries(groupStyle).entries()) {
     const g = svgNode("g",{"data-mask-group":name});

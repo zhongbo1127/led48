@@ -9,7 +9,7 @@
 .orbit.pan-mode { cursor: move; }
 .orbit:focus-visible { outline: 2px solid var(--met1); outline-offset: -3px; }
 .orbit .hit { fill: transparent; cursor: pointer; }
-.orbit .hit:hover, .orbit .hit:focus { fill: rgba(250, 204, 21, 0.28); stroke: #facc15; stroke-width: 7; }
+.orbit .hit:hover, .orbit .hit:focus { fill: rgba(233, 196, 106, 0.24); stroke: #e9c46a; stroke-width: 6; }
 
 .workbench {
   border: 1px solid var(--line);
@@ -62,8 +62,8 @@
 .layout-stage {
   position: relative;
   height: clamp(360px, 42vw, 540px);
-  background-color: #070d1c;
-  background-image: radial-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+  background-color: #11151d;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 .stage-hud {
