@@ -1,33 +1,381 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LED48 — 48-channel mixed-signal LED driver</title><meta name="description" content="Explore a 180 nm BCD LED driver with 48 regulated current sinks, PWM control, high-voltage diagnostics and a measured single-output layout.">
-<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="viewer.css"><script defer src="site.js?v=2"></script><script type="module" src="viewer.js"></script></head>
-<body><header class="bar"><nav class="frame"><a href="#top" class="brand"><span class="mark" aria-hidden="true">▦</span> LED48</a><div class="navlinks"><a href="#layout">Layout</a><a href="#model">Live model</a><a href="#results">Results</a><a class="git" href="https://github.com/zhongbo1127/led48">GitHub ↗</a></div></nav></header>
-<main id="top">
-<section class="hero frame"><div class="hero-copy"><p class="eyebrow"><i></i> 180 nm BCD <span>/</span> Pre-silicon design</p>
-<h1>48-channel<br><em>LED driver.</em></h1><p class="intro">A mixed-signal current driver with 48 regulated outputs, per-channel PWM, and on-chip LED fault detection.</p>
-<div class="actions"><a class="button primary" href="#layout">Explore the layout <span>↓</span></a><a class="text-link" href="report.html">Read the report ↗</a></div></div>
-<figure class="die-hero"><div class="hero-orbit"><svg id="hero-map" class="orbit" tabindex="0" aria-label="Interactive die. Drag to rotate, scroll to zoom, or click an output to inspect its masks."></svg></div><figcaption><span>3.670 × 2.300 mm · Click an output</span><button type="button" id="die-view" aria-pressed="false">Top view</button></figcaption></figure></section>
-<div class="metric-strip"><dl class="frame metrics"><div><dt>Output channels</dt><dd>48</dd></div><div><dt>Full-scale target</dt><dd>60 <small>mA</small></dd></div><div><dt>Output device</dt><dd>20 <small>V LDMOS</small></dd></div><div><dt>Channel pitch</dt><dd>117 <small>µm</small></dd></div></dl></div>
-<section id="layout" class="section frame"><div class="section-head"><div><p class="eyebrow">Physical design</p><h2>Inside the layout</h2></div><p>Click an output in either row to inspect its 60 mA current sink and high-voltage sensing cell.</p></div>
-<div class="workbench">
-  <div class="viewbar"><div class="location"><button id="go-die" type="button">Die</button><span id="crumb"></span></div><label class="output-label">Output <select id="channel-select" aria-label="Select output channel"><option value="">Choose an output</option></select></label></div>
-  <div id="detail-tabs" class="cell-tabs" role="group" aria-label="Channel layouts" hidden>
-    <button data-cell="sink">60 mA current sink</button><button data-cell="tap">High-voltage tap</button><button data-cell="full">Complete tap</button><button data-cell="pair">Matched inputs</button></div>
-  <div class="layout-stage"><svg id="layout-map" class="orbit" tabindex="0" aria-label="Layout explorer. Arrow keys rotate, plus and minus zoom, Home fits the drawing."></svg>
-    <div class="stage-hud" aria-hidden="true"><span id="stage-label">Die floorplan</span><span id="camera-state"></span></div>
-    <div id="view-status" role="status" hidden></div></div>
-  <div class="toolrow" role="group" aria-label="Camera controls"><button data-action="left" aria-label="Rotate left">↶</button><button data-action="right" aria-label="Rotate right">↷</button><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="pan" aria-pressed="false">Pan</button><button data-action="top">Top view</button><button data-action="fit">Fit</button><span class="hint">Drag to rotate · Wheel or pinch to zoom</span></div>
-  <div id="layer-tools" class="layer-tools" hidden><span>Layers</span><label><input type="checkbox" data-group="devices" checked> Devices</label><label><input type="checkbox" data-group="interconnect" checked> Contacts &amp; M1–M2</label><label><input type="checkbox" data-group="top" checked> M3–M4 &amp; MIM</label><button id="separate" aria-pressed="false">Separate layers</button></div>
-  <div class="view-info"><div><h3 id="view-title">Die floorplan</h3><p id="layout-caption">Two rows of 24 outputs surround the digital window. Die outlines are placed modules. Channel views show polygons from the streamed GDS cells.</p></div><div id="size-label">3,670 × 2,300 µm</div></div>
-</div></section>
-<section id="model" class="model-wrap"><div class="frame model-grid"><div><p class="eyebrow">Channel model</p><h2>Program a current pulse</h2><p>Set the current code and PWM duty cycle. The gate switches the regulated sink on for the selected portion of each period.</p>
-<p class="note">Ideal transfer at 60 mA full scale. The simulated 100 ns pulse includes settling and a turn-off tail, reported below.</p></div>
-<div class="controls"><div class="slider-title"><label for="code">Current code</label><output id="code-val" for="code">96 / 128</output></div><input id="code" type="range" min="0" max="128" value="96">
-<div class="slider-title"><label for="duty">PWM duty</label><output id="duty-val" for="duty">50%</output></div><input id="duty" type="range" min="0" max="100" value="50">
-<svg id="wave" viewBox="0 0 420 90" role="img" aria-label="Ideal PWM current waveform"><path d="M0 12H420M0 70H420" class="gridline"/><path id="wave-line" class="signal"/></svg>
-<div class="outputs" aria-live="polite"><div>On current <strong id="peak">45.00 mA</strong></div><div>Average current <strong id="avg">22.50 mA</strong></div></div></div></div></section>
-<section id="results" class="section frame"><div class="section-head"><div><p class="eyebrow">Nominal verification · D6_target3350</p><h2>What the circuit delivers</h2></div><p>Spectre simulations at typical process, 27 °C and 3.3 V. The D6_target3350 revision replaces the per-pin tap op-amp with a self-clamped 1:1:1 HRP divider (TAP_3A3), shares comparator bias and injection stacks per octet, and compacts the pixel error amplifier.</p></div>
-<div class="results"><article><span>Regulated current</span><strong>59.97 <small>mA</small></strong><p>Full-scale per-output sink current (−0.056% error vs. 60 mA target) with compacted pixel error amplifier.</p><a href="assets/channel.svg">Channel diagram ↗</a></article><article><span>Active analog VCC</span><strong>9.63 <small>mA</small></strong><p>Reduced 60% from 23.95 mA (D5R_release) into the 10 mA budget, with LOD crossings at 39.5 / 80.5 mV (±0.5 mV).</p><a href="assets/system_d6.svg">System diagram ↗</a></article><article><span>Auxiliary PCell area</span><strong>1.47 <small>mm²</small></strong><p>Cut 70% from 4.92 mm² — fits the 3.350 × 2.100 mm reference die at 64% utilization (+0.83 mm² routing surplus).</p><a href="report.html#d6">D6_target3350 report ↗</a></article></div></section>
-<section class="report-strip frame"><div><p class="eyebrow">Engineering report</p><h2>From the channel to the die</h2><p>Current regulation, pin functions, device matching and the remaining die-area shortfall.</p></div><a class="button primary" href="report.html">Open the report ↗</a></section></main>
-<footer class="frame"><span>LED48 · Mixed-signal IC design</span><a href="https://github.com/zhongbo1127/led48">Project repository ↗</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LED48 — 48-Channel Mixed-Signal LED Driver in 180 nm BCD</title>
+  <meta name="description" content="A 48-channel, 60 mA, 20 V mixed-signal LED driver in SMIC 180 nm BCD. D6_target3350 closes the 3.350 × 2.100 mm die and 10 mA active VCC budget.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Roboto+Flex:opsz,wght@8..144,600..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="viewer.css?v=3">
+  <script defer src="site.js?v=3"></script>
+  <script type="module" src="viewer.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand"><span class="brand-dot" aria-hidden="true"></span> led48 · d6_target3350</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-sec" href="#layout">Layout</a>
+        <a class="nav-sec" href="#results">Results</a>
+        <a class="nav-sec" href="#architecture">Architecture</a>
+        <a class="nav-sec" href="#model">Live model</a>
+        <a class="nav-sec" href="#pinout">Pinout</a>
+        <a class="nav-pill" href="report.html">Report ↗</a>
+        <a class="nav-pill" href="https://github.com/zhongbo1127/led48">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> SMIC 180 nm BCD · 20 V LDMOS · D6_target3350</p>
+          <h1 class="hero-title">48-channel<br>LED driver.</h1>
+          <p class="hero-lead">A mixed-signal constant-current backlight driver with 48 regulated 60 mA sinks, per-channel PWM &amp; 8-bit dot correction, and op-amp-free 20 V self-clamped fault diagnostics — engineered to fit the <code>3.350 × 2.100 mm</code> reference die under <code>10 mA</code> active analog VCC.</p>
+          <dl class="hero-specs">
+            <div><dt>Channels</dt><dd>48 × 60 mA</dd></div>
+            <div><dt>Target Die</dt><dd>3.35 × 2.10 mm</dd></div>
+            <div><dt>Analog VCC</dt><dd>9.63 mA</dd></div>
+            <div><dt>LOD Error</dt><dd>±0.5 mV</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#layout">Explore 3D GDS Layout ↓</a>
+            <a class="btn" href="report.html#d6">D6_target3350 Report ↗</a>
+          </div>
+        </div>
+        <figure class="die-hero">
+          <div class="hero-orbit">
+            <svg id="hero-map" class="orbit" tabindex="0" aria-label="Interactive 3D die. Drag to rotate, scroll to zoom, or click an output to inspect its GDS masks."></svg>
+          </div>
+          <figcaption>
+            <span>Interactive GDS · Drag to orbit · Click any OUT00–47</span>
+            <button type="button" id="die-view" aria-pressed="false">Top view</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Results: Hairline KPI Grid + Dot-Track Improvement -->
+    <section id="results" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Nominal Spectre &amp; SMIC18 PCell Audit</p>
+            <h2>D6_target3350 closes both area and power.</h2>
+          </div>
+          <p class="lead">Verified in Spectre at TT, 27 °C, 3.3 V with SMIC 180 nm BCD foundry models and measured OA PCell bounding boxes. Eliminating per-channel tap op-amps and duplicated <code>rpposab</code> bias resistors cuts auxiliary area by 70% and active analog VCC by 60%.</p>
+        </div>
+
+        <dl class="figures">
+          <div>
+            <dd>59.97<small>mA</small></dd>
+            <dt>Regulated full-scale current</dt>
+            <p class="sub">−0.056% vs. 60.0 mA target with compacted L=3 µm pixel error amp.</p>
+          </div>
+          <div>
+            <dd>9.63<small>mA</small></dd>
+            <dt>Active analog VCC (48 ch)</dt>
+            <p class="sub">Cut 60% from 23.95 mA (D5R_release), bringing display mode under 10 mA.</p>
+          </div>
+          <div>
+            <dd>1.47<small>mm²</small></dd>
+            <dt>Auxiliary PCell demand</dt>
+            <p class="sub">Cut 70% from 4.92 mm² — 64.0% utilization on 3.350 × 2.100 mm die.</p>
+          </div>
+          <div>
+            <dd>39.5 / 80.5<small>mV</small></dd>
+            <dt>LOD open-LED crossings</dt>
+            <p class="sub">±0.5 mV accuracy on 40 / 80 mV settings with zero local tap op-amp.</p>
+          </div>
+          <div>
+            <dd>1.709<small>V</small></dd>
+            <dt>20 V active self-clamp</dt>
+            <p class="sub">20 V LDMOS XSW clamps TAP ≤ 1.71 V at OUT=20 V; 0.000 V when off.</p>
+          </div>
+          <div>
+            <dd>62<small>blocks</small></dd>
+            <dt>Bus-based Virtuoso top</dt>
+            <p class="sub">Rebuilt from 1,241 flat instances into 5 System-Diagram bus zones (0 errors).</p>
+          </div>
+        </dl>
+
+        <div class="corners-wrap">
+          <p class="corners-title">D5R_release Baseline → D6_target3350 Reduction Track</p>
+          <div class="corners">
+            <div class="corner-row">
+              <span class="lbl">Auxiliary PCell Area</span>
+              <div class="track" style="--blk:#0F9488">
+                <span class="bar-base" style="width:98%"></span>
+                <span class="bar-d6" style="width:29.9%"></span>
+                <i style="left:29.9%"></i>
+              </div>
+              <span class="val">4.92 → 1.47 mm²</span>
+            </div>
+            <div class="corner-row">
+              <span class="lbl">Active Analog VCC</span>
+              <div class="track" style="--blk:#2563EB">
+                <span class="bar-base" style="width:96%"></span>
+                <span class="bar-d6" style="width:38.5%"></span>
+                <i style="left:38.5%"></i>
+              </div>
+              <span class="val">23.95 → 9.63 mA</span>
+            </div>
+            <div class="corner-row">
+              <span class="lbl">TAP Cell (×48)</span>
+              <div class="track" style="--blk:#16A34A">
+                <span class="bar-base" style="width:95%"></span>
+                <span class="bar-d6" style="width:9.2%"></span>
+                <i style="left:9.2%"></i>
+              </div>
+              <span class="val">36.6k → 3.38k µm²</span>
+            </div>
+            <div class="corner-row">
+              <span class="lbl">MON Front-End (×48)</span>
+              <div class="track" style="--blk:#EA580C">
+                <span class="bar-base" style="width:95%"></span>
+                <span class="bar-d6" style="width:15.9%"></span>
+                <i style="left:15.9%"></i>
+              </div>
+              <span class="val">34.9k → 5.55k µm²</span>
+            </div>
+            <div class="corner-row">
+              <span class="lbl">Pixel Error Amp (×48)</span>
+              <div class="track" style="--blk:#7C3AED">
+                <span class="bar-base" style="width:90%"></span>
+                <span class="bar-d6" style="width:25.4%"></span>
+                <i style="left:25.4%"></i>
+              </div>
+              <span class="val">17.6k → 4.98k µm²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Highlights & Tabbed Diagrams -->
+    <section id="architecture" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Circuit &amp; System Architecture</p>
+            <h2>Three structural changes unlocked the die.</h2>
+          </div>
+          <p class="lead">Every major area and power bottleneck traced back to per-channel analog duplication and low-sheet-resistance <code>rpposab</code> bias strings. Replacing them preserved full 48-channel parallelism while shrinking the auxiliary footprint by 3.45 mm².</p>
+        </div>
+
+        <div class="changes">
+          <article class="change-card" style="--blk:#0F9488">
+            <h3>Op-Amp-Free TAP_3A3</h3>
+            <p>A 1:1:1 high-resistance poly divider (<code>74.5 kΩ</code> HV + <code>2× 73.3 kΩ</code> LV) generates <code>TAP = (OUT + VR)/3</code> directly. At 20 V, the pass switch <code>XSW</code> self-clamps <code>TAP ≤ 1.71 V</code> — eliminating all 48 local op-amps and 144 MIM caps.</p>
+            <div class="stat">−1.54 mm² · −2.74 mA VDIAG · ±0.5 mV LOD</div>
+          </article>
+          <article class="change-card" style="--blk:#2563EB">
+            <h3>Octet-Shared MON &amp; Bias</h3>
+            <p>216 duplicated <code>3,506 µm²</code> comparator bias resistors become 7 shared <code>rhrp_3k</code> masters feeding compact <code>~7.5 µA</code> folded comparators. Test-injection stacks (10/40 µA) share per octet while keeping all 96 HV pad switches.</p>
+            <div class="stat">−1.33 mm² · −5.6 mA · 192 parallel cmps kept</div>
+          </article>
+          <article class="change-card" style="--blk:#EA580C">
+            <h3>Compact Pixel EA &amp; Peripherals</h3>
+            <p>Right-sizing the 48 pixel error amps (<code>L=3 µm, m=4</code>) frees <code>0.608 mm²</code> inside the fixed output rows. Removing 1,440 level-shifter MIM caps and converting the 20 V serial TX to 5 V CMOS removes another <code>0.45 mm²</code>.</p>
+            <div class="stat">+0.61 mm² row space · −0.45 mm² periphery</div>
+          </article>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Architecture diagrams">
+          <button type="button" class="tab-btn diag-tab active" data-src="assets/system_d6.svg" data-alt="LED48 D6_target3350 System Architecture" data-caption="System-level architecture of LED48 D6_target3350 (SMIC 180 nm BCD, 3.350 × 2.100 mm target).">System Architecture (D6_target3350)</button>
+          <button type="button" class="tab-btn diag-tab" data-src="assets/channel.svg" data-alt="Single-Channel 60 mA Sink and TAP_3A3 Diagnostics" data-caption="Single-channel 60 mA current regulation loop and op-amp-free TAP_3A3 self-clamped sensing path.">Single-Channel Sink &amp; TAP_3A3 Path</button>
+        </div>
+        <figure class="sch-frame">
+          <a id="diag-link" href="assets/system_d6.svg" target="_blank" rel="noopener">
+            <img id="diag-img" src="assets/system_d6.svg" alt="LED48 D6_target3350 System Architecture">
+          </a>
+          <figcaption class="sch-caption">
+            <span id="diag-caption">System-level architecture of LED48 D6_target3350 (SMIC 180 nm BCD, 3.350 × 2.100 mm target).</span>
+            <a href="report.html#d6">Full engineering breakdown ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive 3D GDS Layout Explorer -->
+    <section id="layout" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Physical GDS Explorer</p>
+            <h2>Inspect every channel mask in 3D.</h2>
+          </div>
+          <p class="lead">Click any output in the northern or southern row to inspect the streamed GDS polygons of its 60 mA current sink and high-voltage sensing cell, or separate the device, M1–M2, and M3–M4/MIM mask layers.</p>
+        </div>
+
+        <div class="workbench">
+          <div class="viewbar">
+            <div class="location">
+              <button id="go-die" type="button">Die</button>
+              <span id="crumb"></span>
+            </div>
+            <label class="output-label">Output
+              <select id="channel-select" aria-label="Select output channel">
+                <option value="">Choose an output</option>
+              </select>
+            </label>
+          </div>
+          <div id="detail-tabs" class="cell-tabs" role="group" aria-label="Channel layouts" hidden>
+            <button data-cell="sink">60 mA current sink</button>
+            <button data-cell="tap">High-voltage tap</button>
+            <button data-cell="full">Complete tap</button>
+            <button data-cell="pair">Matched inputs</button>
+          </div>
+          <div class="layout-stage">
+            <svg id="layout-map" class="orbit" tabindex="0" aria-label="Layout explorer. Arrow keys rotate, plus and minus zoom, Home fits the drawing."></svg>
+            <div class="stage-hud" aria-hidden="true">
+              <span id="stage-label">Die floorplan</span>
+              <span id="camera-state"></span>
+            </div>
+            <div id="view-status" role="status" hidden></div>
+          </div>
+          <div class="toolrow" role="group" aria-label="Camera controls">
+            <button data-action="left" aria-label="Rotate left">↶</button>
+            <button data-action="right" aria-label="Rotate right">↷</button>
+            <button data-action="out" aria-label="Zoom out">−</button>
+            <button data-action="in" aria-label="Zoom in">+</button>
+            <button data-action="pan" aria-pressed="false">Pan</button>
+            <button data-action="top">Top view</button>
+            <button data-action="fit">Fit</button>
+            <span class="hint">Drag to rotate · Wheel or pinch to zoom</span>
+          </div>
+          <div id="layer-tools" class="layer-tools" hidden>
+            <span>Layers</span>
+            <label><input type="checkbox" data-group="devices" checked> Devices</label>
+            <label><input type="checkbox" data-group="interconnect" checked> Contacts &amp; M1–M2</label>
+            <label><input type="checkbox" data-group="top" checked> M3–M4 &amp; MIM</label>
+            <button id="separate" aria-pressed="false">Separate layers</button>
+          </div>
+          <div class="view-info">
+            <div>
+              <h3 id="view-title">Die floorplan</h3>
+              <p id="layout-caption">Two rows of 24 outputs surround the digital window. Click any output channel to inspect the streamed GDS cells.</p>
+            </div>
+            <div id="size-label">3,670 × 2,300 µm</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Channel Model -->
+    <section id="model" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Interactive Channel Model</p>
+            <h2>Program RANGE, dot correction, and PWM.</h2>
+          </div>
+          <p class="lead">External <code>RSET</code> sets the reference current; digital registers select one of four global <code>RANGE[1:0]</code> scales (<code>×0.25</code> to <code>×1.0</code>), per-channel <code>DCn[7:0]</code> (0–128), and PWM duty cycle.</p>
+        </div>
+
+        <div class="sim">
+          <div class="sim-controls">
+            <div class="ctrl-group">
+              <label>Global RANGE[1:0] (RSET = 11.38 kΩ)</label>
+              <div class="range-pills" role="group" aria-label="Global current range">
+                <button type="button" class="range-pill" data-scale="0.25">15 mA</button>
+                <button type="button" class="range-pill" data-scale="0.3333">20 mA</button>
+                <button type="button" class="range-pill" data-scale="0.5">30 mA</button>
+                <button type="button" class="range-pill active" data-scale="1.0">60 mA</button>
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label for="code">Dot Correction DCn[7:0] <output id="code-val" for="code">96 / 128</output></label>
+              <input id="code" type="range" min="0" max="128" value="96">
+            </div>
+            <div class="ctrl-group">
+              <label for="duty">PWM Duty Cycle <output id="duty-val" for="duty">50%</output></label>
+              <input id="duty" type="range" min="0" max="100" value="50">
+            </div>
+            <dl class="sim-readout">
+              <div><dt>On Current</dt><dd id="peak">45.00 mA</dd></div>
+              <div><dt>Average</dt><dd id="avg">22.50 mA</dd></div>
+            </dl>
+          </div>
+          <div class="sim-panel">
+            <div class="sim-panel-head">
+              <strong>Regulated LED Sink Pulse (OUTn)</strong>
+              <span>Ideal transfer · 100 ns Spectre pulse delivers 5.486 nC</span>
+            </div>
+            <svg id="wave" viewBox="0 0 420 90" role="img" aria-label="Ideal PWM current waveform">
+              <path d="M0 14H420M0 45H420M0 76H420" class="gridline"/>
+              <path id="wave-line" class="signal"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pinout & Quickstart -->
+    <section id="pinout" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Interface &amp; Reproducibility</p>
+            <h2>Package pins and Virtuoso views.</h2>
+          </div>
+          <p class="lead">The 48 low-side sinks, serial daisy-chain interface, fault output, and reference resistor map cleanly to the bus-based <code>led48_analog_top</code> Virtuoso schematic.</p>
+        </div>
+
+        <div class="pin-grid">
+          <div class="table-wrap">
+            <table class="eng-table">
+              <thead>
+                <tr><th>Signal</th><th>Domain</th><th>Function</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>OUT&lt;47:0&gt;</td><td>0–20 V HV</td><td>48 regulated 60 mA LED sinks; OUT47 optional adaptive feedback DAC.</td></tr>
+                <tr><td>ISET</td><td>1.0 V Ref</td><td>External RSET to GND programs full-scale reference (11.38 kΩ → 60 mA).</td></tr>
+                <tr><td>SIN / CLK_EXT</td><td>1.8–5.5 V</td><td>High-speed serial data input and optional external PWM/system clock.</td></tr>
+                <tr><td>SOUT</td><td>3.3–5.5 V</td><td>Compact 5 V slew-controlled daisy-chain serial output driver.</td></tr>
+                <tr><td>FAULT_N</td><td>20 V OD</td><td>Active-low open-drain fault flag (UVLO, OT, ISET, LOD, Short, APS).</td></tr>
+                <tr><td>VCC / AGND</td><td>3.0–5.5 V</td><td>Main supply (3.3 V nominal; 9.63 mA active analog in D6_target3350).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pin-side">
+            <pre class="code-block"><code># Open D6_target3350 bus top schematic in Virtuoso
+cd /home/bozhong/project/led48_bcd_design
+virtuoso &amp;
+# Library: led48_ldo_capless_d6_target3350
+# Cell:    led48_analog_top (schematic / symbol)
+# 5 System-Diagram zones · 62 bus blocks · 0 errors</code></pre>
+            <div class="docs-cta">
+              <h3>Read the complete engineering report</h3>
+              <p>Includes full D5R_release → D6_target3350 area reconciliation, Spectre measurement CSVs, and mask-level HV tap inspection.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="report.html">Open Engineering Report ↗</a>
+                <a class="btn" href="data/area.json">Area JSON ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>LED48 · SMIC 180 nm BCD · D6_target3350 Pre-Silicon Design</span>
+      <div class="footer-links">
+        <a href="#layout">3D Layout</a>
+        <a href="#results">Results</a>
+        <a href="#architecture">Architecture</a>
+        <a href="report.html">Report</a>
+        <a href="https://github.com/zhongbo1127/led48">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
