@@ -601,6 +601,7 @@ img { max-width: 100%; display: block; }
 }
 .eng-table tr:last-child td { border-bottom: 0; }
 .eng-table td:first-child { font: 600 13px var(--font-mono); color: var(--ink); white-space: nowrap; }
+.eng-table td:nth-child(2) { white-space: nowrap; }
 .pin-side { display: grid; gap: 16px; }
 .code-block {
   margin: 0;
@@ -611,6 +612,11 @@ img { max-width: 100%; display: block; }
   font: 13px/1.7 var(--font-mono);
   color: var(--ink);
   overflow-x: auto;
+}
+.code-block code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 .docs-cta {
   background: var(--bg-2);
