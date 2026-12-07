@@ -41,7 +41,7 @@
           <dl class="hero-specs">
             <div><dt>Channels</dt><dd>48 × 60 mA</dd></div>
             <div><dt>Target Die</dt><dd>3.35 × 2.10 mm</dd></div>
-            <div><dt>Analog VCC</dt><dd>9.63 mA</dd></div>
+            <div><dt>Analog VCC</dt><dd>9.20 mA</dd></div>
             <div><dt>LOD Error</dt><dd>±0.5 mV</dd></div>
           </dl>
           <div class="hero-actions">
@@ -75,18 +75,18 @@
         <dl class="figures">
           <div>
             <dd>59.97<small>mA</small></dd>
-            <dt>Regulated full-scale current</dt>
-            <p class="sub">−0.056% vs. 60.0 mA target with compacted L=3 µm pixel error amp.</p>
+            <dt>4-range regulated I_OUT</dt>
+            <p class="sub">15.26 / 20.29 / 30.30 / 59.97 mA across all RANGE[1:0] (−0.04% at 60 mA).</p>
           </div>
           <div>
-            <dd>9.63<small>mA</small></dd>
+            <dd>9.20<small>mA</small></dd>
             <dt>Active analog VCC (48 ch)</dt>
-            <p class="sub">Cut 60% from 23.95 mA (D5R_release), bringing display mode under 10 mA.</p>
+            <p class="sub">Cut 62% from 23.95 mA (D5R_release) with 1.8 V ISET &amp; Class-AB bus fix.</p>
           </div>
           <div>
-            <dd>1.47<small>mm²</small></dd>
+            <dd>1.44<small>mm²</small></dd>
             <dt>Auxiliary PCell demand</dt>
-            <p class="sub">Cut 70% from 4.92 mm² — 64.0% utilization on 3.350 × 2.100 mm die.</p>
+            <p class="sub">Cut 71% from 4.92 mm² — 62.8% utilization on 3.350 × 2.100 mm die.</p>
           </div>
           <div>
             <dd>39.5 / 80.5<small>mV</small></dd>
@@ -99,7 +99,7 @@
             <p class="sub">20 V LDMOS XSW clamps TAP ≤ 1.71 V at OUT=20 V; 0.000 V when off.</p>
           </div>
           <div>
-            <dd>62<small>blocks</small></dd>
+            <dd>63<small>blocks</small></dd>
             <dt>Bus-based Virtuoso top</dt>
             <p class="sub">Rebuilt from 1,241 flat instances into 5 System-Diagram bus zones (0 errors).</p>
           </div>
@@ -115,16 +115,16 @@
                 <span class="bar-d6" style="width:29.9%"></span>
                 <i style="left:29.9%"></i>
               </div>
-              <span class="val">4.92 → 1.47 mm²</span>
+              <span class="val">4.92 → 1.44 mm²</span>
             </div>
             <div class="corner-row">
               <span class="lbl">Active Analog VCC</span>
               <div class="track" style="--blk:#2563EB">
                 <span class="bar-base" style="width:96%"></span>
-                <span class="bar-d6" style="width:38.5%"></span>
-                <i style="left:38.5%"></i>
+                <span class="bar-d6" style="width:36.8%"></span>
+                <i style="left:36.8%"></i>
               </div>
-              <span class="val">23.95 → 9.63 mA</span>
+              <span class="val">23.95 → 9.20 mA</span>
             </div>
             <div class="corner-row">
               <span class="lbl">TAP Cell (×48)</span>
@@ -340,7 +340,7 @@
                 <tr><td>SIN / CLK_EXT</td><td>1.8–5.5 V</td><td>High-speed serial data input and optional external PWM/system clock.</td></tr>
                 <tr><td>SOUT</td><td>3.3–5.5 V</td><td>Compact 5 V slew-controlled daisy-chain serial output driver.</td></tr>
                 <tr><td>FAULT_N</td><td>20 V OD</td><td>Active-low open-drain fault flag (UVLO, OT, ISET, LOD, Short, APS).</td></tr>
-                <tr><td>VCC / AGND</td><td>3.0–5.5 V</td><td>Main supply (3.3 V nominal; 9.63 mA active analog in D6_target3350).</td></tr>
+                <tr><td>VCC / AGND</td><td>3.0–5.5 V</td><td>Main supply (3.3 V nominal; 9.20 mA active analog in D6_target3350).</td></tr>
               </tbody>
             </table>
           </div>
@@ -350,7 +350,7 @@ cd /home/bozhong/project/led48_bcd_design
 virtuoso &amp;
 # Library: led48_ldo_capless_d6_target3350
 # Cell:    led48_analog_top (schematic / symbol)
-# 5 System-Diagram zones · 62 bus blocks · 0 errors</code></pre>
+# 5 System-Diagram zones · 63 bus blocks · 0 errors</code></pre>
             <div class="docs-cta">
               <h3>Read the complete engineering report</h3>
               <p>Includes full D5R_release → D6_target3350 area reconciliation, Spectre measurement CSVs, and mask-level HV tap inspection.</p>
