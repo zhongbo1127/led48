@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LED48 — 48-Channel Mixed-Signal LED Driver in 180 nm BCD</title>
-  <meta name="description" content="A 48-channel, 60 mA, 20 V mixed-signal LED driver in 180 nm BCD. D6_target3350 closes the 3.350 × 2.100 mm die and 10 mA active VCC budget.">
+  <meta name="description" content="A 48-channel, 60 mA, 20 V mixed-signal LED driver in 180 nm BCD. Browse 54 routed blocks and the 3.350 × 2.100 mm analog integration.">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Roboto+Flex:opsz,wght@8..144,600..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="viewer.css?v=5">
+  <link rel="stylesheet" href="viewer.css?v=54">
   <script defer src="site.js?v=3"></script>
-  <script type="module" src="viewer.js?v=5"></script>
+  <script type="module" src="viewer.js?v=54"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand"><span class="brand-dot" aria-hidden="true"></span> led48 · d6_target3350</a>
+      <a href="#top" class="brand"><span class="brand-dot" aria-hidden="true"></span> led48 · 180 nm</a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-sec" href="#layout">Layout</a>
         <a class="nav-sec" href="#results">Results</a>
@@ -37,16 +37,16 @@
         <div class="hero-copy">
           <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> 180 nm BCD · 20 V LDMOS · D6_target3350</p>
           <h1 class="hero-title">48-channel<br>LED driver.</h1>
-          <p class="hero-lead">A mixed-signal constant-current backlight driver with 48 regulated 60 mA sinks, per-channel PWM &amp; 8-bit dot correction, and op-amp-free 20 V self-clamped fault diagnostics — engineered to fit the <code>3.350 × 2.100 mm</code> reference die under <code>10 mA</code> active analog VCC.</p>
+          <p class="hero-lead">A 48-channel backlight driver with a 60 mA sink on each output. Explore the 3.35 × 2.10 mm analog die and the latest routed blocks. All 54 blocks pass standalone LVS. Full-chip routing and verification remain open.</p>
           <dl class="hero-specs">
             <div><dt>Channels</dt><dd>48 × 60 mA</dd></div>
-            <div><dt>Target Die</dt><dd>3.35 × 2.10 mm</dd></div>
-            <div><dt>Analog VCC</dt><dd>9.20 mA</dd></div>
-            <div><dt>LOD Error</dt><dd>±0.5 mV</dd></div>
+            <div><dt>Analog die</dt><dd>3.35 × 2.10 mm</dd></div>
+            <div><dt>Channel pitch</dt><dd>117 µm</dd></div>
+            <div><dt>Block LVS</dt><dd>54 / 54</dd></div>
           </dl>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#layout">Explore 3D GDS Layout ↓</a>
-            <a class="btn" href="report.html#d6">D6_target3350 Report ↗</a>
+            <a class="btn" href="report.html#physical">Layout results ↗</a>
           </div>
         </div>
         <figure class="die-hero">
@@ -62,14 +62,90 @@
     </section>
 
     <!-- Results: Hairline KPI Grid + Dot-Track Improvement -->
+    <!-- Interactive 3D GDS Layout Explorer -->
+    <section id="layout" class="band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Physical GDS Explorer</p>
+            <h2>Explore the die and 54 routed blocks.</h2>
+          </div>
+          <p class="lead">Select an output on the die or choose a standalone block. Rotate, zoom and separate three layer groups. The die uses the earlier integration snapshot. The newer routed blocks are shown in master orientation.</p>
+        </div>
+
+        <div class="quick-blocks"><a data-block="led_bg" href="?cell=led_bg#layout">Bandgap</a><a data-block="led_power_slice" href="?cell=led_power_slice#layout">Power slice</a><a data-block="led_pixel_dual18" href="?cell=led_pixel_dual18#layout">Pixel</a><a data-block="led_hv_tap" href="?cell=led_hv_tap#layout">HV tap</a><a data-block="led_ldo_av18" href="?cell=led_ldo_av18#layout">Analog LDO</a><a data-block="led_ldo_dv18" href="?cell=led_ldo_dv18#layout">Digital LDO</a><a data-block="led_clock_wake" href="?cell=led_clock_wake#layout">Clock / wake</a><a data-block="dual18_fb" href="?cell=dual18_fb#layout">Feedback</a></div>
+        <div class="workbench">
+          <div class="viewbar">
+            <div class="location">
+              <button id="go-die" type="button">Die</button>
+              <span id="crumb"></span>
+            </div>
+            <label class="output-label">Block
+              <select id="block-select" aria-label="Choose a routed block"><option value="">54 routed blocks</option></select>
+            </label>
+            <label class="output-label">Output
+              <select id="channel-select" aria-label="Select output channel">
+                <option value="">Choose an output</option>
+              </select>
+            </label>
+          </div>
+          <div id="detail-tabs" class="cell-tabs" role="group" aria-label="Channel layouts" hidden>
+            <button data-cell="sink">60 mA current sink</button>
+            <button data-cell="tap">High-voltage tap</button>
+            <button data-cell="pixel">Controller</button>
+            <button data-cell="monitor">Monitor</button>
+            <button data-cell="full">D5R tap</button>
+            <button data-cell="pair">D5R pair</button>
+          </div>
+          <div class="layout-stage">
+            <svg id="layout-map" class="orbit" tabindex="0" aria-label="Layout explorer. Arrow keys rotate, plus and minus zoom, Home fits the drawing."></svg>
+            <div class="stage-hud" aria-hidden="true">
+              <span id="stage-label">Die floorplan</span>
+              <span id="camera-state"></span>
+            </div>
+            <div id="view-status" role="status" hidden></div>
+          </div>
+          <div class="toolrow" role="group" aria-label="Camera controls">
+            <button data-action="left" aria-label="Rotate left">↶</button>
+            <button data-action="right" aria-label="Rotate right">↷</button>
+            <button data-action="out" aria-label="Zoom out">−</button>
+            <button data-action="in" aria-label="Zoom in">+</button>
+            <button data-action="pan" aria-pressed="false">Pan</button>
+            <button data-action="top">Top view</button>
+            <button data-action="fit">Fit</button>
+            <span class="hint">Drag to rotate · Wheel or pinch to zoom</span>
+          </div>
+          <div id="layer-tools" class="layer-tools" hidden>
+            <span>Layers</span>
+            <label><input type="checkbox" data-group="devices" checked> Devices</label>
+            <label><input type="checkbox" data-group="interconnect" checked> Contacts &amp; M1–M2</label>
+            <label><input type="checkbox" data-group="top" checked> M3–M4 &amp; MIM</label>
+            <button id="separate" aria-pressed="false">Separate layers</button>
+          </div>
+          <div class="view-info">
+            <div>
+              <h3 id="view-title">Die floorplan</h3>
+              <p id="layout-caption">Two rows of 24 outputs surround the digital window. Click any output channel to inspect the streamed GDS cells.</p>
+            </div>
+            <div id="size-label">3,350 × 2,100 µm</div>
+          </div>
+        </div>
+        <div class="release-links">
+          <div><strong>GDSII review edition</strong><p>Die placement and 54 block occupancy maps. Coarse geometry for inspection only. Vendor cells appear as footprints.</p></div>
+          <a class="btn btn-primary" href="assets/gds/led48-review.gds" download>Download review GDS ↓</a>
+          <a class="btn" href="report.html#physical">Verification data ↗</a>
+        </div>
+      </div>
+    </section>
+
     <section id="results" class="band">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="section-kicker">Nominal Spectre &amp; 180 nm BCD PCell Audit</p>
-            <h2>D6_target3350 closes both area and power.</h2>
+            <h2>Earlier D6 circuit estimates and nominal results.</h2>
           </div>
-          <p class="lead">Verified in Spectre at TT, 27 °C, 3.3 V with 180 nm BCD foundry models and measured OA PCell bounding boxes. Eliminating per-channel tap op-amps and duplicated <code>rpposab</code> bias resistors cuts auxiliary area by 71% and active analog VCC by 62%.</p>
+          <p class="lead">The original design report used TT, 27 °C and 3.3 V. A separate D6 test measured 11.249 mA at VCC with display diagnostics active. <a href="report.html#bench">Compare the test conditions</a>. All current figures here precede extraction.</p>
         </div>
 
         <dl class="figures">
@@ -81,12 +157,12 @@
           <div>
             <dd>9.20<small>mA</small></dd>
             <dt>Active analog VCC (48 ch)</dt>
-            <p class="sub">Cut 62% from 23.95 mA (D5R_release) with 1.8 V ISET &amp; Class-AB bus fix.</p>
+            <p class="sub">Original circuit estimate. The independent VCC-pin check exceeded 10 mA.</p>
           </div>
           <div>
             <dd>1.44<small>mm²</small></dd>
             <dt>Auxiliary PCell demand</dt>
-            <p class="sub">Cut 71% from 4.92 mm² — 62.8% utilization on 3.350 × 2.100 mm die.</p>
+            <p class="sub">Cut 71% from 4.92 mm² — 62.8% estimated utilization in the earlier D6 budget.</p>
           </div>
           <div>
             <dd>39.5 / 80.5<small>mV</small></dd>
@@ -164,7 +240,7 @@
         <div class="section-head">
           <div>
             <p class="section-kicker">Circuit &amp; System Architecture</p>
-            <h2>Three structural changes unlocked the die.</h2>
+            <h2>Three changes reduced the analog footprint.</h2>
           </div>
           <p class="lead">Every major area and power bottleneck traced back to per-channel analog duplication and low-sheet-resistance <code>rpposab</code> bias strings. Replacing them preserved full 48-channel parallelism while shrinking the auxiliary footprint by 3.45 mm².</p>
         </div>
@@ -200,71 +276,6 @@
             <a href="report.html#d6">Full engineering breakdown ↗</a>
           </figcaption>
         </figure>
-      </div>
-    </section>
-
-    <!-- Interactive 3D GDS Layout Explorer -->
-    <section id="layout" class="band">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Physical GDS Explorer</p>
-            <h2>Inspect every channel mask in 3D.</h2>
-          </div>
-          <p class="lead">Click any output in the northern or southern row to inspect the streamed GDS polygons of its 60 mA current sink and high-voltage sensing cell, or separate the device, M1–M2, and M3–M4/MIM mask layers.</p>
-        </div>
-
-        <div class="workbench">
-          <div class="viewbar">
-            <div class="location">
-              <button id="go-die" type="button">Die</button>
-              <span id="crumb"></span>
-            </div>
-            <label class="output-label">Output
-              <select id="channel-select" aria-label="Select output channel">
-                <option value="">Choose an output</option>
-              </select>
-            </label>
-          </div>
-          <div id="detail-tabs" class="cell-tabs" role="group" aria-label="Channel layouts" hidden>
-            <button data-cell="sink">60 mA current sink</button>
-            <button data-cell="tap">High-voltage tap</button>
-            <button data-cell="full">Complete tap</button>
-            <button data-cell="pair">Matched inputs</button>
-          </div>
-          <div class="layout-stage">
-            <svg id="layout-map" class="orbit" tabindex="0" aria-label="Layout explorer. Arrow keys rotate, plus and minus zoom, Home fits the drawing."></svg>
-            <div class="stage-hud" aria-hidden="true">
-              <span id="stage-label">Die floorplan</span>
-              <span id="camera-state"></span>
-            </div>
-            <div id="view-status" role="status" hidden></div>
-          </div>
-          <div class="toolrow" role="group" aria-label="Camera controls">
-            <button data-action="left" aria-label="Rotate left">↶</button>
-            <button data-action="right" aria-label="Rotate right">↷</button>
-            <button data-action="out" aria-label="Zoom out">−</button>
-            <button data-action="in" aria-label="Zoom in">+</button>
-            <button data-action="pan" aria-pressed="false">Pan</button>
-            <button data-action="top">Top view</button>
-            <button data-action="fit">Fit</button>
-            <span class="hint">Drag to rotate · Wheel or pinch to zoom</span>
-          </div>
-          <div id="layer-tools" class="layer-tools" hidden>
-            <span>Layers</span>
-            <label><input type="checkbox" data-group="devices" checked> Devices</label>
-            <label><input type="checkbox" data-group="interconnect" checked> Contacts &amp; M1–M2</label>
-            <label><input type="checkbox" data-group="top" checked> M3–M4 &amp; MIM</label>
-            <button id="separate" aria-pressed="false">Separate layers</button>
-          </div>
-          <div class="view-info">
-            <div>
-              <h3 id="view-title">Die floorplan</h3>
-              <p id="layout-caption">Two rows of 24 outputs surround the digital window. Click any output channel to inspect the streamed GDS cells.</p>
-            </div>
-            <div id="size-label">3,670 × 2,300 µm</div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -340,7 +351,7 @@
                 <tr><td>SIN / CLK_EXT</td><td>1.8–5.5 V</td><td>High-speed serial data input and optional external PWM/system clock.</td></tr>
                 <tr><td>SOUT</td><td>3.3–5.5 V</td><td>Compact 5 V slew-controlled daisy-chain serial output driver.</td></tr>
                 <tr><td>FAULT_N</td><td>20 V OD</td><td>Active-low open-drain fault flag (UVLO, OT, ISET, LOD, Short, APS).</td></tr>
-                <tr><td>VCC / AGND</td><td>3.0–5.5 V</td><td>Main supply (3.3 V nominal; 9.20 mA active analog in D6_target3350).</td></tr>
+                <tr><td>VCC / AGND</td><td>3.0–5.5 V</td><td>Main supply (3.3 V nominal; see the two D6 test scopes in the report).</td></tr>
               </tbody>
             </table>
           </div>
@@ -356,7 +367,7 @@ virtuoso &amp;
               <p>Includes full D5R_release → D6_target3350 area reconciliation, Spectre measurement CSVs, and mask-level HV tap inspection.</p>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="report.html">Open Engineering Report ↗</a>
-                <a class="btn" href="data/area.json">Area JSON ↗</a>
+                <a class="btn" href="data/area.json">D5R area data ↗</a>
               </div>
             </div>
           </div>
@@ -367,7 +378,7 @@ virtuoso &amp;
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>LED48 · 180 nm BCD · D6_target3350 Pre-Silicon Design</span>
+      <span>LED48 · 180 nm BCD · Pre-silicon · Full-chip LVS open</span>
       <div class="footer-links">
         <a href="#layout">3D Layout</a>
         <a href="#results">Results</a>

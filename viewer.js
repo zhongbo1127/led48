@@ -9,12 +9,17 @@ const groupStyle = {
 };
 const opacity = {well:.68, active:.84, gate:.90, resistor:.88, contact:.92, m1:.78, v1:.94, m2:.76, m3:.70, plate:.90, m4:.62};
 const info = {
-  sink:["60 mA current sink", "One repeated channel cell including its power LDMOS, current-setting circuitry and the diagnostic devices already placed in this row."],
-  tap:["High-voltage tap", "External sensing cell for this row. The other sensing devices are already inside the current-sink cell."],
-  full:["Complete sensing tap", "Standalone placement of all 93 sensing devices, including the three MIM capacitors above the low-voltage loads."],
-  pair:["Matched input pair", "Standalone routed 24-unit PMOS input array with shared source diffusion and one N-well. The isolated array passed LVS."]
+  sink:["60 mA power slice", "The repeated power LDMOS, active shunt and two Kelvin links share a 117 µm pitch."],
+  tap:["High-voltage tap", "This compact sampling path connects the output to the diagnostic front end."],
+  pixel:["Pixel controller","PWM, dot correction and regulation share the local channel controller."],
+  monitor:["Diagnostic monitor","This per-channel monitor sits between the high-voltage tap and shared diagnostic logic."],
+  block:["Routed module",""],
+  full:["Complete sensing tap", "D5R archive · Standalone placement of all 93 sensing devices, including the three MIM capacitors above the low-voltage loads."],
+  pair:["Matched input pair", "D5R archive · Standalone routed 24-unit PMOS input array with shared source diffusion and one N-well. The isolated array passed LVS."]
 };
 const cache = new Map();
+let library, cellName = "";
+const picker=$("#block-select");
 let selected = "", mode = "floor", renderId = 0, savedDie = null, channels = {};
 const select = $("#channel-select"), map = $("#layout-map"), status = $("#view-status");
 const layerInputs = [...document.querySelectorAll("[data-group]")];
@@ -30,9 +35,9 @@ const stage = new Orbit(map, ch => openChannel(ch, "sink"), c => {
 
 function floorScene(viewer) {
   const base = svgNode("g");
-  base.append(svgNode("rect",{width:3670,height:2300,fill:"#252c38",rx:3}));
+  base.append(svgNode("rect",{width:3350,height:2100,fill:"#252c38",rx:3}));
   const top = svgNode("g");
-  top.append(svgNode("image",{href:"assets/die.svg?v=5",width:3670,height:2300}));
+  top.append(svgNode("image",{href:"assets/die.svg?v=54",width:3350,height:2100}));
   for (const [channel,[x,y,width,height]] of Object.entries(channels)) {
     const hit = svgNode("rect",{x,y,width,height,class:"hit","data-channel":channel,
       role:"button","aria-label":`Inspect ${channel}`});
@@ -41,10 +46,20 @@ function floorScene(viewer) {
     hit.append(title);
     top.append(hit);
   }
-  viewer.scene(3670,2300,[{g:base,slab:-9},{g:top}], {yaw:-12,tilt:32});
+  viewer.scene(3350,2100,[{g:base,slab:-9},{g:top}], {yaw:-12,tilt:32});
 }
 
 async function loadCell(key) {
+  if (Object.hasOwn(library.modules,key)) {
+    const {width:w,height:h} = library.modules[key];
+    const images = await Promise.all([0,1,2].map(async i=>{
+      const image = new Image();
+      image.src = "assets/gds/"+key+"-"+i+".png";
+      await image.decode();
+      return image.src;
+    }));
+    return {cell:key,bbox:[0,0,w,h],dbu:1,images};
+  }
   if (!cache.has(key)) {
     const pending = (async () => {
       const response = await fetch(assetDir + key + ".json.gz");
@@ -67,7 +82,9 @@ function maskScene(data) {
   for (const [index,[name,colors]] of Object.entries(groupStyle).entries()) {
     const g = svgNode("g",{"data-mask-group":name});
     const native = svgNode("g",{transform:`translate(${-x*u} ${Y*u}) scale(${u} ${-u})`});
-    for (const [mask,color] of Object.entries(colors)) {
+    if (data.images) {
+      g.append(svgNode("image",{href:data.images[index],width:w,height:h,preserveAspectRatio:"none",opacity:[1,.78,.77][index]}));
+    } else for (const [mask,color] of Object.entries(colors)) {
       if (data.paths[mask]) native.append(svgNode("path", {
         d:data.paths[mask], fill:color, opacity:opacity[mask] || 1, "fill-rule":"evenodd"
       }));
@@ -90,6 +107,7 @@ function setLayer(input) {
 
 function address(push=false) {
   const url = new URL(location.href);
+  url.searchParams.delete("cell");
   if (selected) {
     url.searchParams.set("out", selected.slice(3));
     url.searchParams.set("view", mode);
@@ -97,6 +115,7 @@ function address(push=false) {
   } else {
     url.searchParams.delete("out");
     url.searchParams.delete("view");
+    if (cellName) { url.searchParams.set("cell",cellName); url.hash="layout"; }
   }
   if (url.href!==location.href) history[push?"pushState":"replaceState"](null,"",url);
 }
@@ -110,25 +129,26 @@ function resetTools() {
   layerInputs.forEach(input => { input.checked=true; });
 }
 
-async function openChannel(channel, nextMode="sink", scroll=false, updateURL=true) {
-  if (!Object.hasOwn(channels,channel) || !Object.hasOwn(info,nextMode)) return;
+async function openChannel(channel, nextMode="sink", scroll=false, updateURL=true, block="") {
+  if (block ? !Object.hasOwn(library.modules,block) : (!Object.hasOwn(channels,channel) || !Object.hasOwn(info,nextMode) || nextMode==="block")) return;
   const fromDie = mode === "floor";
   if (fromDie && stage.camera) savedDie = {...stage.camera};
   const generation = ++renderId;
   selected=channel; mode=nextMode; select.value=channel;
   resetTools();
   const southern = Number(channel.slice(3)) < 24;
-  const side = southern ? "s" : "n";
   const row = southern ? "South" : "North";
-  const key = {sink:"sink-"+side,tap:"tap-"+side,full:"tap-full",pair:"input-pair"}[mode];
+  const key = block || {sink:"led_power_slice",tap:"led_hv_tap",pixel:"led_pixel_dual18",monitor:"diag18_mon",full:"tap-full",pair:"input-pair"}[mode];
   const [name,description] = info[mode];
-  $("#crumb").textContent = `/ ${channel} · ${row} row`;
-  $("#detail-tabs").hidden = false;
+  cellName = Object.hasOwn(library.modules,key) ? key : "";
+  picker.value=cellName;
+  $("#crumb").textContent = block ? "/ Block library" : `/ ${channel} · ${row} row`;
+  $("#detail-tabs").hidden = !!block;
   $("#layer-tools").hidden = false;
-  $("#view-title").textContent = `${channel} · ${name}`;
-  $("#stage-label").textContent = `${channel} / ${name}`;
-  $("#layout-caption").textContent = description + (mode==="tap" ?
-    ` This variant contains ${southern?89:80} of the 93 devices.` : "");
+  $("#view-title").textContent = block || `${channel} · ${name}`;
+  $("#stage-label").textContent = block || `${channel} / ${name}`;
+  $("#layout-caption").textContent = description + (cellName ?
+    ` ${key} · Standalone LVS correct · 0 local geometry markers · ${library.modules[key].context.toLocaleString("en-US")} boundary and density markers. Master orientation.` : "");
   $("#size-label").textContent = "";
   detailButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cell===mode)));
   map.replaceChildren();
@@ -148,7 +168,7 @@ async function openChannel(channel, nextMode="sink", scroll=false, updateURL=tru
     status.textContent="Could not load this layout. ";
     const retry=document.createElement("button");
     retry.type="button"; retry.textContent="Retry";
-    retry.onclick=() => openChannel(channel,nextMode);
+    retry.onclick=() => openChannel(channel,nextMode,false,false,block);
     status.append(retry);
   } finally {
     if (generation===renderId) map.setAttribute("aria-busy","false");
@@ -157,12 +177,12 @@ async function openChannel(channel, nextMode="sink", scroll=false, updateURL=tru
 
 function showDie(update=true) {
   ++renderId;
-  selected=""; mode="floor"; select.value="";
+  cellName=""; picker.value=""; selected=""; mode="floor"; select.value="";
   $("#crumb").textContent="";
   $("#detail-tabs").hidden=true; $("#layer-tools").hidden=true; status.hidden=true;
   $("#stage-label").textContent=$("#view-title").textContent="Die floorplan";
-  $("#layout-caption").textContent="Two rows of 24 outputs surround the digital window. Die outlines are placed modules. Channel views show polygons from the streamed GDS cells.";
-  $("#size-label").textContent="3,670 × 2,300 µm";
+  $("#layout-caption").textContent="Top GDS · 48 channel placements around an empty digital window. I/O footprints are simplified. Pick an output to inspect the newer routed masters.";
+  $("#size-label").textContent="3,350 × 2,100 µm";
   resetTools();
   floorScene(stage);
   if (savedDie) { stage.camera={...savedDie}; stage.draw(); }
@@ -172,7 +192,8 @@ function showDie(update=true) {
 }
 
 $("#go-die").onclick=() => showDie();
-select.onchange=() => select.value ? openChannel(select.value,mode==="floor"?"sink":mode) : showDie();
+picker.onchange=()=>picker.value?openChannel("","block",false,true,picker.value):showDie();
+select.onchange=() => select.value ? openChannel(select.value,mode==="floor"||mode==="block"?"sink":mode) : showDie();
 detailButtons.forEach(b => b.onclick=() => openChannel(selected,b.dataset.cell));
 layerInputs.forEach(input => input.onchange=() => setLayer(input));
 $("#separate").onclick=e => {
@@ -202,23 +223,33 @@ document.querySelector(".toolrow").onclick=e => {
 };
 async function restoreLocation() {
   const query=new URLSearchParams(location.search);
+  const block=query.get("cell");
+  if (library && Object.hasOwn(library.modules,block)) return openChannel("","block",false,false,block);
   const n=query.get("out");
   if (n!==null && /^\d{1,2}$/.test(n)) {
     const channel="OUT"+n.padStart(2,"0");
     if (Object.hasOwn(channels,channel)) {
-      const view=Object.hasOwn(info,query.get("view"))?query.get("view"):"sink";
+      const view=query.get("view")!=="block"&&Object.hasOwn(info,query.get("view"))?query.get("view"):"sink";
       return openChannel(channel,view,false,false);
     }
   }
   showDie(false);
 }
 window.addEventListener("popstate", restoreLocation);
+document.querySelectorAll("a[data-block]").forEach(a=>a.onclick=e=>{
+  if(!library||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  e.preventDefault();
+  openChannel("","block",true,true,a.dataset.block);
+});
 async function init() {
   floorScene(hero); showDie(false);
   try {
-    const res=await fetch(assetDir+"channels.json");
+    const res=await fetch(assetDir+"channels.json?v=54");
     if (!res.ok) throw new Error();
     channels=await res.json();
+    library=await (await fetch("data/layout.json")).json();
+    picker.length=1;select.length=1;
+    for(const name of Object.keys(library.modules)) picker.add(new Option(name,name));
     for (const channel of Object.keys(channels).sort()) select.add(new Option(channel,channel));
     floorScene(hero); showDie(false);
     await restoreLocation();

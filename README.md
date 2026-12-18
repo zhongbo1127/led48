@@ -1,9 +1,9 @@
-# LED48
+# LED48 physical design
 
-An English project site for a 48-channel, 60 mA mixed-signal LED driver in 180 nm BCD. Explore the placed die, adjust the ideal PWM current model, and inspect nominal Spectre data and the latest layout-based area budget.
+[Explore the die](https://zhongbo1127.github.io/led48/#layout) · [Verification notes](https://zhongbo1127.github.io/led48/report.html#physical) · [Review GDS](assets/gds/led48-review.gds) · [Stream hashes](data/layout.json)
 
-[Project website](https://zhongbo1127.github.io/led48/) · [Engineering report](https://zhongbo1127.github.io/led48/report.html)
+The site covers a 48-channel, 60 mA mixed-signal LED driver. Select an output or any of 54 routed blocks. Drag to orbit, pinch or scroll to zoom and toggle the three layer groups. Test the ideal PWM model separately.
 
-Drag to orbit, use the wheel or a two-finger pinch to zoom, and click a channel to inspect its current sink and external high-voltage sensing cell. The southern and northern rows use their respective GDS layouts. Each detail offers three independently visible mask groups. [Open the OUT00 current sink](https://zhongbo1127.github.io/led48/?out=00&view=sink#layout) · [Open the OUT47 sensing cell](https://zhongbo1127.github.io/led48/?out=47&view=tap#layout)
+The 3.35 × 2.10 mm analog integration retains earlier placements and a digital reservation. Full-chip LVS is open. All 54 newer standalone masters passed their respective LVS comparisons. The GDSII download provides placement and coarse occupancy maps for review. It omits foundry device and vendor cell geometry.
 
-GitHub Pages serves the static files from the root of `main`. The plots and layout images are pre-silicon engineering results. The public repository contains the website, its illustrations and the accompanying measurement data.
+GitHub Pages serves the repository root on main. Historical D5R views and D6 circuit estimates remain labeled separately.
